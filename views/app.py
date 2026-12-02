@@ -1,7 +1,7 @@
 import flet as ft
-from views.ingreso_view import construir_vista_ingreso
-from views.salida_view import construir_vista_salida
-from views.admin_view import construir_vista_admin
+from views.ingreso import construir_vista_ingreso
+from views.salida import construir_vista_salida
+from views.admin import construir_vista_admin
 
 def iniciar_interfaz(page: ft.Page, ctrl, camara):
     page.title = "PARKIA - Sistema de Gestión de Parqueadero"
