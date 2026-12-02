@@ -15,6 +15,8 @@ class ParqueaderoController:
             return False, "La placa no puede estar vacía."
         self.vehiculo_model.registrar_entrada(placa, tipo)
         return True, f"Vehículo {placa.upper()} ingresado."
+        if self.vehiculo_model.existe_activo(placa):
+            return False, f"El vehículo {placa.upper()} ya está dentro del parqueadero."
 
     def listar_vehiculos(self):
         return self.vehiculo_model.obtener_activos()
@@ -39,3 +41,5 @@ class ParqueaderoController:
             metodo
         )
         self.vehiculo_model.marcar_salida(vehiculo_id, datos_cobro["hora_salida"])
+
+        
