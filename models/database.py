@@ -52,3 +52,15 @@ class Database:
                     fecha_pago TEXT
                 )
             """)
+
+
+            conexion.execute("""
+                CREATE TABLE IF NOT EXISTS configuracion (
+                    id INTEGER PRIMARY KEY,
+                    capacidad_maxima INTEGER NOT NULL
+                )
+            """)
+            conexion.execute("""
+                INSERT OR IGNORE INTO configuracion (id, capacidad_maxima) 
+                VALUES (1, 30)
+            """)
