@@ -1,34 +1,27 @@
-# models/database.py
 import sqlite3
 
-class BaseDeDatos:
+class Database:
     def __init__(self, nombre_bd="parkia.db"):
         self.nombre_bd = nombre_bd
         self.crear_tablas()
 
     def conectar(self):
-        # Crea la conexión con el archivo de la base de datos
-        return sqlite3.connect(self.nombre_bd)
+        return sqlite3.connect(self.nombre_bd, check_same_thread=False)
 
     def crear_tablas(self):
-        # 'with' guarda los cambios automáticamente al terminar
         with self.conectar() as conexion:
-            
-            # 1. Tabla de tarifas
             conexion.execute("""
                 CREATE TABLE IF NOT EXISTS tarifas (
                     id INTEGER PRIMARY KEY,
-                    valor_hora REAL,
-                    valor_fraccion REAL
+                    valor_hora REAL NOT NULL,
+                    valor_fraccion REAL NOT NULL
                 )
             """)
-            # Guarda una tarifa por defecto si la tabla está vacía
             conexion.execute("""
                 INSERT OR IGNORE INTO tarifas (id, valor_hora, valor_fraccion) 
                 VALUES (1, 4000, 1500)
             """)
 
-            # 2. Tabla de vehículos
             conexion.execute("""
                 CREATE TABLE IF NOT EXISTS vehiculos (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -40,16 +33,14 @@ class BaseDeDatos:
                 )
             """)
 
-            # 3. Tabla de descuentos
             conexion.execute("""
                 CREATE TABLE IF NOT EXISTS descuentos (
                     codigo TEXT PRIMARY KEY,
-                    porcentaje REAL,
+                    porcentaje REAL NOT NULL,
                     activo INTEGER DEFAULT 1
                 )
             """)
 
-            # 4. Tabla de pagos
             conexion.execute("""
                 CREATE TABLE IF NOT EXISTS pagos (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,

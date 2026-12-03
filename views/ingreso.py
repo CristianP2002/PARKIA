@@ -1,6 +1,6 @@
 import flet as ft
 
-def construir_vista_ingreso(page: ft.Page, ctrl, camara_ctrl, refrescar_callback):
+def construir_vista_ingreso(page: ft.Page, ctrl, camara, refrescar_callback):
     txt_placa = ft.TextField(label="Placa del Vehículo (Ej: ABC123)", width=280)
     dd_tipo = ft.Dropdown(
         label="Tipo",
@@ -10,8 +10,8 @@ def construir_vista_ingreso(page: ft.Page, ctrl, camara_ctrl, refrescar_callback
     )
     txt_ip_camara = ft.TextField(
         label="URL Cámara Celular (IP Webcam)",
-        value="http://192.168.1.10:8080/video",
-        width=320
+        value="http://192.168.140.20:8080/shot.jpg",
+        width=340
     )
     lbl_estado = ft.Text("", color=ft.colors.GREEN)
 
@@ -25,19 +25,19 @@ def construir_vista_ingreso(page: ft.Page, ctrl, camara_ctrl, refrescar_callback
         page.update()
 
     def escanear_camara_click(e):
-        lbl_estado.value = "Leyendo placa desde cámara..."
+        lbl_estado.value = "Capturando foto y leyendo placa..."
         lbl_estado.color = ft.colors.BLUE
         page.update()
-        
-        placa_detectada = camara_ctrl.leer_placa_desde_celular(txt_ip_camara.value)
-        if placa_detectada:
-            txt_placa.value = placa_detectada
-            ctrl.ingresar_vehiculo(placa_detectada, dd_tipo.value)
-            lbl_estado.value = f"Placa {placa_detectada} detectada y guardada automáticamente."
+
+        exito, resultado = camara.leer_placa_desde_celular(txt_ip_camara.value)
+        if exito:
+            txt_placa.value = resultado
+            ctrl.ingresar_vehiculo(resultado, dd_tipo.value)
+            lbl_estado.value = f"Placa {resultado} detectada y guardada automáticamente."
             lbl_estado.color = ft.colors.GREEN
             refrescar_callback()
         else:
-            lbl_estado.value = "No se detectó placa válida. Intenta acercar la cámara."
+            lbl_estado.value = resultado
             lbl_estado.color = ft.colors.ORANGE
         page.update()
 

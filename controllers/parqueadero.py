@@ -11,12 +11,10 @@ class ParqueaderoController:
         self.pago_model = Pago()
 
     def ingresar_vehiculo(self, placa: str, tipo: str):
-        if not placa.strip():
+        if not placa or not placa.strip():
             return False, "La placa no puede estar vacía."
         self.vehiculo_model.registrar_entrada(placa, tipo)
-        return True, f"Vehículo {placa.upper()} ingresado."
-        if self.vehiculo_model.existe_activo(placa):
-            return False, f"El vehículo {placa.upper()} ya está dentro del parqueadero."
+        return True, f"Vehículo {placa.upper().strip()} ingresado correctamente."
 
     def listar_vehiculos(self):
         return self.vehiculo_model.obtener_activos()
@@ -26,7 +24,7 @@ class ParqueaderoController:
         porcentaje = self.descuento_model.validar_codigo(codigo_cupon) if codigo_cupon else 0.0
         valor_descuento = calculo["total_bruto"] * (porcentaje / 100)
         total_final = max(0.0, calculo["total_bruto"] - valor_descuento)
-        
+
         calculo["porcentaje"] = porcentaje
         calculo["descuento"] = valor_descuento
         calculo["total_final"] = total_final
@@ -41,5 +39,3 @@ class ParqueaderoController:
             metodo
         )
         self.vehiculo_model.marcar_salida(vehiculo_id, datos_cobro["hora_salida"])
-
-        

@@ -1,4 +1,3 @@
-# views/salida_view.py
 import flet as ft
 
 def construir_vista_salida(page: ft.Page, ctrl):
@@ -89,4 +88,4 @@ def construir_vista_salida(page: ft.Page, ctrl):
     return ft.Column([
         ft.Text("Vehículos Activos y Facturación", size=22, weight=ft.FontWeight.BOLD),
         tabla
-    ]), cargar_tabla
+    ], scroll=ft.ScrollMode.AUTO), cargar_tabla

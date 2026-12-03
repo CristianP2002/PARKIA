@@ -7,8 +7,13 @@ def construir_vista_admin(page: ft.Page, ctrl):
     lbl_msg_tarifa = ft.Text("", color=ft.colors.GREEN)
 
     def guardar_tarifa(e):
-        ctrl.tarifa_model.actualizar_tarifa(float(txt_hora.value), float(txt_fraccion.value))
-        lbl_msg_tarifa.value = "Tarifas actualizadas correctamente."
+        try:
+            ctrl.tarifa_model.actualizar_tarifa(float(txt_hora.value), float(txt_fraccion.value))
+            lbl_msg_tarifa.value = "Tarifas actualizadas correctamente."
+            lbl_msg_tarifa.color = ft.colors.GREEN
+        except ValueError:
+            lbl_msg_tarifa.value = "Ingresa valores numéricos válidos."
+            lbl_msg_tarifa.color = ft.colors.RED
         page.update()
 
     txt_codigo = ft.TextField(label="Nuevo Código (Ej: PROMO20)", width=200)
@@ -16,10 +21,17 @@ def construir_vista_admin(page: ft.Page, ctrl):
     lbl_msg_cupon = ft.Text("", color=ft.colors.GREEN)
 
     def crear_cupon(e):
-        ctrl.descuento_model.crear_codigo(txt_codigo.value, float(txt_porcentaje.value))
-        lbl_msg_cupon.value = f"Cupón {txt_codigo.value.upper()} ({txt_porcentaje.value}%) creado."
-        txt_codigo.value = ""
-        txt_porcentaje.value = ""
+        try:
+            if not txt_codigo.value.strip():
+                raise ValueError("Código vacío")
+            ctrl.descuento_model.crear_codigo(txt_codigo.value, float(txt_porcentaje.value))
+            lbl_msg_cupon.value = f"Cupón {txt_codigo.value.upper().strip()} ({txt_porcentaje.value}%) creado."
+            lbl_msg_cupon.color = ft.colors.GREEN
+            txt_codigo.value = ""
+            txt_porcentaje.value = ""
+        except ValueError:
+            lbl_msg_cupon.value = "Verifica el nombre del cupón y el porcentaje."
+            lbl_msg_cupon.color = ft.colors.RED
         page.update()
 
     return ft.Column([

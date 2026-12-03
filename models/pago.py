@@ -16,12 +16,9 @@ class Pago:
         return base64.b64encode(buffer.getvalue()).decode("utf-8")
 
     def registrar_pago(self, vehiculo_id: int, bruto: float, descuento: float, final: float, metodo: str):
-        conn = self.db.conectar()
-        cursor = conn.cursor()
         fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        cursor.execute("""
-            INSERT INTO pagos (vehiculo_id, monto_bruto, descuento_aplicado, monto_final, metodo_pago, fecha_pago)
-            VALUES (?, ?, ?, ?, ?, ?)
-        """, (vehiculo_id, bruto, descuento, final, metodo, fecha))
-        conn.commit()
-        conn.close()
+        with self.db.conectar() as conn:
+            conn.execute("""
+                INSERT INTO pagos (vehiculo_id, monto_bruto, descuento_aplicado, monto_final, metodo_pago, fecha_pago)
+                VALUES (?, ?, ?, ?, ?, ?)
+            """, (vehiculo_id, bruto, descuento, final, metodo, fecha))
