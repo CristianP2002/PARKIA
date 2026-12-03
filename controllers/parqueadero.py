@@ -10,12 +10,31 @@ class ParqueaderoController:
         self.descuento_model = Descuento()
         self.pago_model = Pago()
 
+    def obtener_estado_cupos(self):
+        with self.vehiculo_model.db.conectar() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT capacidad_maxima FROM configuracion WHERE id = 1")
+            capacidad = cursor.fetchone()[0]
+        ocupados = len(self.listar_vehiculos())
+        disponibles = max(0, capacidad - ocupados)
+        return {"capacidad": capacidad, "ocupados": ocupados, "disponibles": disponibles}
+
+    def actualizar_capacidad(self, nueva_capacidad: int):
+        with self.vehiculo_model.db.conectar() as conn:
+            conn.execute("UPDATE configuracion SET capacidad_maxima = ? WHERE id = 1", (nueva_capacidad,))
+
+    
     def ingresar_vehiculo(self, placa: str, tipo: str):
         if not placa or not placa.strip():
             return False, "La placa no puede estar vacía."
+        cupos = self.obtener_estado_cupos()
+        if cupos["disponibles"] <= 0:
+            return False, "Parqueadero LLENO. No hay cupos disponibles."
         self.vehiculo_model.registrar_entrada(placa, tipo)
         return True, f"Vehículo {placa.upper().strip()} ingresado correctamente."
 
+    def exportar_reporte_pagos(self):
+        return self.pago_model.exportar_csv()
     def listar_vehiculos(self):
         return self.vehiculo_model.obtener_activos()
 
