@@ -2,6 +2,7 @@ from models.vehiculo import Vehiculo
 from models.tarifa import Tarifa
 from models.descuento import Descuento
 from models.pago import Pago
+from datetime import datetime
 
 class ParqueaderoController:
     def __init__(self):
@@ -66,3 +67,15 @@ class ParqueaderoController:
             referencia
         )
         self.vehiculo_model.marcar_salida(vehiculo_id, datos_cobro["hora_salida"])
+
+
+# Agrega este método dentro de la clase ParqueaderoController:
+    def verificar_y_cerrar_jornada(self):
+        activos = self.listar_vehiculos()
+        if len(activos) > 0:
+            placas = ", ".join([v[1] for v in activos])
+            return False, f"No puedes salir: quedan {len(activos)} vehículo(s) sin pagar ({placas})."
+
+        nombre_archivo = f"cierre_parkia_{datetime.now().strftime('%Y-%m-%d_%H-%M')}.csv"
+        ruta = self.pago_model.exportar_csv(nombre_archivo)
+        return True, f"Cierre exitoso. Reporte exportado en: {ruta}"        
