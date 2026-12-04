@@ -3,6 +3,8 @@ import base64
 from datetime import datetime
 import qrcode
 from models.database import Database
+import csv
+
 
 class Pago:
     def __init__(self):
@@ -23,7 +25,6 @@ class Pago:
                 VALUES (?, ?, ?, ?, ?, ?)
             """, (vehiculo_id, bruto, descuento, final, metodo, fecha))
 
-import csv
 
     def obtener_historial_pagos(self):
         with self.db.conectar() as conn:
