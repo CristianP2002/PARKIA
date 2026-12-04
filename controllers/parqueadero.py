@@ -49,12 +49,13 @@ class ParqueaderoController:
         calculo["total_final"] = total_final
         return calculo
 
-    def procesar_pago(self, vehiculo_id: int, datos_cobro: dict, metodo: str):
+    def procesar_pago(self, vehiculo_id: int, datos_cobro: dict, metodo: str, referencia: str = "N/A"):
         self.pago_model.registrar_pago(
             vehiculo_id,
             datos_cobro["total_bruto"],
             datos_cobro["descuento"],
             datos_cobro["total_final"],
-            metodo
+            metodo,
+            referencia
         )
         self.vehiculo_model.marcar_salida(vehiculo_id, datos_cobro["hora_salida"])
