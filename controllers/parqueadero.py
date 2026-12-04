@@ -27,11 +27,18 @@ class ParqueaderoController:
     def ingresar_vehiculo(self, placa: str, tipo: str):
         if not placa or not placa.strip():
             return False, "La placa no puede estar vacía."
+
+        placa_limpia = placa.upper().strip()
+
+        if self.vehiculo_model.existe_vehiculo_activo(placa_limpia):
+            return False, f"El vehículo {placa_limpia} ya se encuentra dentro del parqueadero."
+
         cupos = self.obtener_estado_cupos()
         if cupos["disponibles"] <= 0:
             return False, "Parqueadero LLENO. No hay cupos disponibles."
-        self.vehiculo_model.registrar_entrada(placa, tipo)
-        return True, f"Vehículo {placa.upper().strip()} ingresado correctamente."
+
+        self.vehiculo_model.registrar_entrada(placa_limpia, tipo)
+        return True, f"Vehículo {placa_limpia} ingresado correctamente."
 
     def exportar_reporte_pagos(self):
         return self.pago_model.exportar_csv()

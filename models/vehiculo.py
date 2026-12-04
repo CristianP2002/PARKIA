@@ -45,3 +45,12 @@ class Vehiculo:
                 "UPDATE vehiculos SET hora_salida = ?, estado = 'FINALIZADO' WHERE id = ?",
                 (hora_salida, vehiculo_id)
             )
+            
+    def existe_vehiculo_activo(self, placa: str) -> bool:
+        with self.db.conectar() as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "SELECT 1 FROM vehiculos WHERE placa = ? AND estado = 'ACTIVO' LIMIT 1",
+                (placa.upper().strip(),)
+            )
+            return cursor.fetchone() is not None
