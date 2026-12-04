@@ -1,0 +1,23 @@
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+ENV/
+
+# Base de datos local y reportes generados en pruebas
+*.db
+*.sqlite3
+*.csv
+
+# Configuración local de editores (VS Code / PyCharm)
+.vscode/
+.idea/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
